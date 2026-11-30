@@ -10,6 +10,7 @@ not for what to do next.
 |---|---|
 | [`ROADMAP.md`](ROADMAP.md) | Know the vision, the principles, the scope, what is built and the stages left |
 | [`PLANNED-ACCOUNTS.md`](PLANNED-ACCOUNTS.md) | See the agreed-but-not-started plan for four separate logins (test, adharsh, srinivaas, arjun) |
+| [`memos/shared-promise-ledger-test.md`](memos/shared-promise-ledger-test.md) | See the current plan of action (2026-11-30): the four of us use one shared login as a promise ledger for 14 days; the 17 Dec result decides the four-accounts build |
 | [`HANDOFF.md`](HANDOFF.md) | Resume work in a fresh session: state, rules, the Stage 0 findings, gotchas |
 | [`YOUR-ACTIONS.md`](YOUR-ACTIONS.md) | See what only the owner can do: accounts, keys, decisions |
 | [`DEMO-GUIDE.md`](DEMO-GUIDE.md) | Run a prototype demo with a seeded week of data |
