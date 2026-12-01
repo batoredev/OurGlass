@@ -149,7 +149,8 @@ re-checked since 2026-10-20 (item 9).
 - [ ] **17. Will there be a second customer?** Only a yes makes multi-user work worth doing.
 - [ ] **18. Terms of service and a privacy policy** before anyone outside your team uses it. The
       app stores commitments and facts about real people.
-- [ ] **19. The daily summary email (Stage 5):** which address it is sent from, and your quiet hours.
+- [ ] **19. The team's Telegram message** (replaces the daily summary email, 2026-12-01). In Telegram, message @BotFather and create a bot. Add it to the team group, then set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` with `supabase secrets set` once the build lands. Keep the group to the four of you: promise text is posted there.
+- [ ] **19b. Before the test (2 Dec):** rename the person called "You" to your real name, and add Adharsh, Srinivaas and Arjun with exact spellings. Leave `AI_CONVERSATION_CONTEXT` off. Plan: [`memos/shared-promise-ledger-test.md`](memos/shared-promise-ledger-test.md).
 
 ## Part 7 — Optional
 

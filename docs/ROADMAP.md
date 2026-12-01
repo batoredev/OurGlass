@@ -9,11 +9,15 @@ on it**.
 
 ## The vision
 
-General assistants (Claude, ChatGPT) already converse well. OurGlass does what they cannot: it
-holds a **structured model of one person's life and of every person in it** — who owes whom
-what, by when, how reliable each person is, when they prefer to meet — and uses it to
-**plan that person's days around them and the people they meet**, and to **write each reply the
-way that particular recipient should get it**.
+**Follow-through on promises between people** (repositioned 2026-11-30, after the
+NeoSapien comparison; [`memos/shared-promise-ledger-test.md`](memos/shared-promise-ledger-test.md)).
+Recorders like NeoSapien capture what was said. OurGlass makes sure the promises in it get kept:
+who owes whom what, by when, and how reliable each person is. Each promise is recorded once, by
+name, and reminds the person who owes it, where they already are, before it slips.
+
+General assistants (Claude, ChatGPT) already converse well. What they cannot do, and OurGlass does:
+hold that structured record of promises and the people in them, plan around it, and act on it
+with permission (reminders, follow-ups, drafts in the owner's own style).
 
 The model is interchangeable (OurGlass already switches between Claude, Gemini, Groq, Cerebras,
 OpenRouter and Qwen). The product is the data model, the person-level learning, and actions that
@@ -33,7 +37,9 @@ are reliable, logged and undoable.
 7. **Every AI feature ships with an eval set** and a stated cost per request
    (`.claude/rules/ai-systems.md`).
 8. **Still not a productivity app, still not a life coach** (spec §2, §4): planning features
-   propose; they never nag, gamify, or reorganise the owner's life unasked.
+   propose; they never gamify or reorganise anyone's life unasked. **Reminders the team asked
+   for are allowed** (amended 2026-11-30): the daily Telegram message and, later, a private
+   nudge to whoever owes something. Nothing beyond what was asked for.
 
 ## Scope
 
@@ -61,7 +67,19 @@ Pages (deployed by hand 2026-10-19); the landscape editorial look; `pnpm db:seed
 [`AI_EVALS.md`](AI_EVALS.md)); the Google Calendar round trip and a real Gmail send (need the
 owner's Google OAuth client); the deployed app since 2026-10-20.
 
+## Now (2026-12-02 to 2026-12-17): the promise ledger test
+
+The four founders use one shared login as a team promise ledger for 14 days, saying every
+promise by name. The one new feature is an automatic daily Telegram message of what is due,
+which joins the test once built. Both measures must pass on 17 Dec to build the accounts:
+3 of 4 people recording on 8 of 10 weekdays, and 3 slips caught under a strict same-day rule.
+The plan: [`memos/shared-promise-ledger-test.md`](memos/shared-promise-ledger-test.md). The
+review behind it: [`designs/promise-ledger-test.md`](designs/promise-ledger-test.md).
+
 ## The stages, in build order
+
+Every stage has a first slice built. Remainders that don't serve follow-through on promises are
+**Parked** (listed below the stages); nothing built is removed.
 
 Stages that need no owner input are built first; the Google-dependent halves follow as soon as
 the OAuth client exists. Each stage is its own pull request.
@@ -198,11 +216,26 @@ summaries, pending-reply reminders (need Stage 1c), priority rules.
   them, and its phrasing is checked against the facts like Respond's today); delivery is
   idempotent per day.
 
-### Next, when the owner says: four separate accounts
+### Next, only if the test passes on 2026-12-17
 
-`test`, `adharsh`, `srinivaas` and `arjun`, completely separate, each with a password they can
-change; the three new ones start empty. Agreed in outline 2026-11-08, not started — the design and
-the open questions are in [`PLANNED-ACCOUNTS.md`](PLANNED-ACCOUNTS.md).
+1. **Four separate accounts with opt-in shared promises.**
+   - Accounts: `test`, `adharsh`, `srinivaas` and `arjun`, each with a password they can change.
+   - Shared promises: when both people agree, a promise between two accounts appears in both and updates in both.
+   - Design and open questions: [`PLANNED-ACCOUNTS.md`](PLANNED-ACCOUNTS.md).
+2. **Telegram as input:** send the bot a new promise, or reply "done". It goes through the same checks, undo and injection tests as the chat.
+3. **Private nudges:** whoever owes something gets a Telegram message 24 h before it is due, and again when it's overdue. Each person starts a chat with the bot first.
+4. **One outside team** uses it, with its own pass/fail line. The owner names and asks the team by 17 Dec.
+
+### Parked (not scheduled; can come back)
+
+These don't serve follow-through on promises:
+- Stage 1: editing or cancelling Google events, more than one calendar, temporary instructions.
+- Stage 2: important dates, per-person time zone, searching document contents.
+- Stage 3: a week view, learned durations, recurring tasks, subtasks, constraints stated in words.
+- Stage 4: tone adjusted by a model, invitations and letters, translation.
+- Stage 5: the daily summary email (the team's Telegram message replaces it, 2026-12-01), browser push.
+
+Still active, because they serve follow-through: thread-level "needs a reply" (Stage 1c) and pending-reply reminders (Stage 5).
 
 ### Later (potential, not scheduled)
 
