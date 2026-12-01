@@ -1,11 +1,14 @@
 # Planned: four separate accounts
 
-**Status: agreed in outline 2026-11-08, NOT STARTED.** The owner will say when to build it. Until
-then OurGlass stays single-user (one shared `OURGLASS_ACCESS_TOKEN`, one set of data).
+**Status: agreed in outline 2026-11-08, NOT STARTED.**
+
+- **When it gets built:** only if the 14-day promise ledger test passes on 2026-12-17 (`memos/shared-promise-ledger-test.md`).
+- **Until then:** OurGlass stays single-user, with one shared `OURGLASS_ACCESS_TOKEN` and one set of data.
+- **Changed 2026-11-30 (CEO review):** the accounts are built **with opt-in shared promises**; see below.
 
 ## What the owner asked for
 
-Four logins, **completely separate from each other**:
+Four logins, **separate from each other**, with one exception: a promise the two people involved both agree to share (see "Opt-in shared promises" below).
 
 | Login | Starts with |
 |---|---|
@@ -15,9 +18,9 @@ Four logins, **completely separate from each other**:
 | `arjun` | nothing |
 
 - Each person has their own password and **can change it themselves**.
-- No account can see, search, change, undo, export or delete anything of another: people,
+- No account can see, search, change, undo, export or delete anything of another (people,
   commitments, memories, messages, files, meetings, summaries, the activity log, Google
-  connections.
+  connections), **except** a promise both people agreed to share.
 - The Supabase changes are part of the job (database, secrets, deploy steps), handed to the owner
   as web-only steps like the earlier ones (SQL Editor script, Edge Functions zip, secrets list).
 
@@ -50,6 +53,17 @@ Four logins, **completely separate from each other**:
    - The AI keys are shared, on one bill.
 4. **Proof before merge:** tests that one account cannot read, write, undo, export or delete
    another's data, run against Postgres in CI.
+
+## Opt-in shared promises (added 2026-11-30)
+
+- **What it does:** when Arjun records "I owe Srinivaas the deck" and both agree to share it, it appears in both accounts and updates in both when done.
+- **Design work still to do:** the store for shared promises sits outside the four schemas. Isolation above relies on schema-free queries and a role per account, so shared promises need their own access design:
+  - who may read and update a shared row;
+  - how each side consents;
+  - how a share is withdrawn.
+- **Built after the accounts, in this order:**
+  1. Telegram as input (new promises and "done" replies through the same checks as chat). It must decide who may mark someone else's promise done.
+  2. Private nudges to whoever owes something. Each person must start a chat with the bot first, because a bot cannot open one.
 
 ## Questions still open (ask the owner before building)
 
