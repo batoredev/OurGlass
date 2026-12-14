@@ -16,7 +16,7 @@
   "dependencies": {
     "@ourglass/shared": "workspace:*",
     "pg": "^8.23.1",
-    "node-pg-migrate": "9.0.0"
+    "node-pg-migrate": "9.0.1"
   },
   "devDependencies": {
     "@types/node": "^24.19.2",
