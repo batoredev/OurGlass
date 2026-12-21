@@ -15,10 +15,10 @@
     "@ourglass/shared": "workspace:*"
   },
   "devDependencies": {
-    "@types/node": "^24.19.2",
+    "@types/node": "^24.19.5",
     "esbuild": "0.28.2",
     "typescript": "6.0.3",
     "vitest": "4.1.12",
-    "tsx": "^4.23.15"
+    "tsx": "^4.23.16"
   }
 }
